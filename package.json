@@ -1,0 +1,28 @@
+{
+  "name": "cn-tax-status-checker",
+  "version": "1.0.0",
+  "description": "全国统一规范电子税务局·纳税人状态批量查询：无头浏览器 + 本地验证码识别，可回填 Excel",
+  "type": "module",
+  "bin": {
+    "tax-status-checker": "src/index.mjs"
+  },
+  "scripts": {
+    "check": "node src/index.mjs",
+    "example": "node src/index.mjs --xlsx 名单.xlsx --fill"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "tax",
+    "china",
+    "captcha",
+    "playwright",
+    "headless",
+    "openpyxl"
+  ],
+  "license": "MIT"
+}

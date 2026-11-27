@@ -1,0 +1,10 @@
+# 验证码识别与 Excel 读写依赖
+# 建议装在虚拟环境里：python -m venv .venv
+#
+# 注意：ddddocr 在部分国内镜像源（如清华源）缺失，装不上时用官方源：
+#   pip install -r requirements.txt -i https://pypi.org/simple
+ddddocr==1.6.1
+onnxruntime==1.32.0
+numpy>=1.26
+Pillow>=10.0
+openpyxl>=3.1.0

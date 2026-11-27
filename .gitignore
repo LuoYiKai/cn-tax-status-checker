@@ -1,0 +1,24 @@
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# 运行产物（可能含企业信息，绝不入库）
+results*.json
+companies.json
+.captcha-*.png
+captcha*.png
+*.log
+
+# 名单与截图
+名单*.xlsx
+*.xlsx
+!docs/sample.xlsx
+*.png
+!docs/*.png
+
+.env
+.DS_Store
+Thumbs.db
+package-lock.json

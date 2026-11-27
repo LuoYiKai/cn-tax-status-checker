@@ -1,0 +1,8 @@
+{
+  "channel": "msedge",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0",
+  "scoreThreshold": 6,
+  "maxCaptchaDraws": 12,
+  "delayMs": 300,
+  "timeoutMs": 20000
+}
