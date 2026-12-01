@@ -67,6 +67,8 @@ node src/index.mjs --xlsx 名单.xlsx --fill
 | `--sheet <名称或序号>` | 第一个工作表 | 工作表 |
 | `--name-col` / `--code-col` | `A` / `B` | 名称列、识别号列 |
 | `--status-col` | `C` | 回填列 |
+| `--header-row` | `1` | 表头所在行号（多行表头时改这里） |
+| `--python <路径>` | 自动探测 | 指定 Python 解释器（会自动挑能 `import ddddocr` 的那个） |
 | `--start` / `--end` | 0 / 全部 | 只跑某个区间（按条数，从 0 计） |
 | `--out <路径>` | `results.json` | 原始结果输出 |
 | `--fill` | 关 | 查询完回填到 Excel |

@@ -10,6 +10,7 @@
  * 说明：只查询税务机关公开的「纳税人状态查询」页面，不含任何登录态数据。
  */
 import fs from "node:fs/promises";
+import fsSync from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -68,12 +69,56 @@ async function loadConfig() {
     conf[k] = Number(conf[k]);
   }
   if (args.headless === false) conf.headless = false;
-  conf.python = conf.python || process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
+  conf.python = conf.python || process.env.PYTHON || "";
   return conf;
 }
 
 const conf = await loadConfig();
 const log = (...a) => console.log(...a);
+
+/**
+ * 找出一个「真的能用」的 Python：候选解释器里挑第一个能 import ddddocr + openpyxl 的。
+ * Windows 上 PATH 里的 python 经常是 Microsoft Store 的占位程序，直接调用会失败。
+ */
+function resolvePython() {
+  const cands = [];
+  const push = (p) => {
+    if (p && !cands.includes(p)) cands.push(p);
+  };
+  push(conf.python);
+  push("python");
+  push("python3");
+  const home = process.env.USERPROFILE || process.env.HOME || "";
+  for (const base of [path.join(home, ".workbuddy", "binaries", "python")]) {
+    for (const sub of ["versions", "envs"]) {
+      let items = [];
+      try {
+        items = fsSync.readdirSync(path.join(base, sub));
+      } catch {
+        continue;
+      }
+      for (const it of items) {
+        push(sub === "versions" ? path.join(base, sub, it, "python.exe") : path.join(base, sub, it, "Scripts", "python.exe"));
+      }
+    }
+  }
+  for (const cand of cands) {
+    try {
+      execFileSync(cand, ["-c", "import ddddocr, openpyxl"], { timeout: 60000, stdio: "ignore" });
+      return cand;
+    } catch {
+      /* 下一个 */
+    }
+  }
+  console.error(
+    "[error] 找不到可用的 Python（需已安装 ddddocr 与 openpyxl）。\n" +
+      "        请先执行：scripts/install.bat（Windows）或 sh scripts/install.sh\n" +
+      "        或用 --python 指定解释器绝对路径。",
+  );
+  process.exit(1);
+}
+
+conf.python = resolvePython();
 
 function py(script, pyArgs) {
   return JSON.parse(
