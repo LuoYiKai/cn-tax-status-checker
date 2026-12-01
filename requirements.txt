@@ -1,8 +1,19 @@
 # 验证码识别与 Excel 读写依赖
-# 建议装在虚拟环境里：python -m venv .venv
 #
-# 注意：ddddocr 在部分国内镜像源（如清华源）缺失，装不上时用官方源：
-#   pip install -r requirements.txt -i https://pypi.org/simple
+# 建议装在虚拟环境里：
+#   python -m venv .venv
+#   Windows:      .venv\Scripts\activate
+#   macOS/Linux:  source .venv/bin/activate
+#
+# 【模型在哪】本仓库不托管模型文件。三个 ONNX 模型（共约 84MB）直接打在
+# ddddocr 的 wheel 里，pip 装完就在本地，不需要另外下载：
+#   ddddocr/common.onnx       51.6MB  通用识别
+#   ddddocr/common_det.onnx   19.2MB  文字检测
+#   ddddocr/common_old.onnx   13.0MB  旧版识别
+#
+# 【国内网络】用镜像装，实测腾讯云 20 秒完成（官方源约 3~4 分钟）：
+#   pip install -r requirements.txt -i https://mirrors.cloud.tencent.com/pypi/simple
+# 也可以直接跑 scripts/install.bat 或 scripts/install.sh，会自动依次尝试多个国内源。
 ddddocr==1.6.1
 onnxruntime==1.32.0
 numpy>=1.26
